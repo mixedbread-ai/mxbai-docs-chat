@@ -1,5 +1,8 @@
 import { useEffect, useState } from "react";
 
+// Flag to temporarily pause auto-scroll during smooth scroll animation
+let isAutoScrollPaused = false;
+
 export function getChatScrollArea() {
   const chatScrollArea = document.querySelector("[data-chat-scroll-area]");
   const chatScrollAreaViewport = chatScrollArea?.querySelector(
@@ -13,6 +16,9 @@ export function scrollToBottom({
 }: {
   behavior?: ScrollBehavior;
 } = {}) {
+  // Skip if auto-scroll is paused (during smooth scroll animation)
+  if (isAutoScrollPaused) return;
+
   const scrollArea = getChatScrollArea();
   if (scrollArea) {
     scrollArea.scrollTo({
@@ -20,6 +26,25 @@ export function scrollToBottom({
       behavior,
     });
   }
+}
+
+export function scrollLastPromptToTop({
+  behavior = "smooth",
+}: {
+  behavior?: ScrollBehavior;
+} = {}) {
+  // Pause auto-scroll during the smooth scroll animation
+  isAutoScrollPaused = true;
+
+  // Small delay to ensure the DOM has updated with the new message
+  requestAnimationFrame(() => {
+    const lastPrompt = document.querySelector("[data-last-prompt]");
+    if (lastPrompt) {
+      lastPrompt.scrollIntoView({ behavior, block: "start" });
+    }
+
+    isAutoScrollPaused = false;
+  });
 }
 
 export function useAtBottom(offset = 0) {

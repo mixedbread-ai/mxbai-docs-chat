@@ -4,6 +4,7 @@ import type {
   ScoredTextInputChunk,
   ScoredVideoURLInputChunk,
 } from "@mixedbread/sdk/resources";
+import { tool } from "ai";
 import { z } from "zod";
 import { env } from "@/env";
 import { mxbai } from "@/lib/mxbai";
@@ -30,7 +31,7 @@ function getChunkText(chunk: ScoredChunk): string {
   return "Non-text content";
 }
 
-export const searchStoreTool = {
+export const searchStoreTool = tool({
   description: "Search for relevant information using vector search",
   inputSchema: z.object({
     query: z.string().describe("The search query"),
@@ -40,14 +41,7 @@ export const searchStoreTool = {
       .default(10)
       .describe("Number of results to return"),
   }),
-  execute: async ({
-    query,
-    topK = 3,
-  }: {
-    query: string;
-    topK: number;
-    returnMetadata: boolean;
-  }) => {
+  execute: async ({ query, topK = 3 }) => {
     try {
       const storeId = env.MXBAI_STORE_ID;
 
@@ -83,4 +77,4 @@ export const searchStoreTool = {
       };
     }
   },
-};
+});

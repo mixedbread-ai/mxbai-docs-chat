@@ -20,6 +20,7 @@ import { ChatScrollArea } from "@/components/chat-scroll-area";
 import { PromptResponse } from "@/components/prompt-response";
 import { useConversation } from "@/contexts/conversation-context";
 import { useInitialMessage } from "@/contexts/initial-message-context";
+import { scrollLastPromptToTop } from "@/lib/chat";
 
 export function Chat() {
   const isInitRef = useRef(true);
@@ -39,6 +40,7 @@ export function Chat() {
     if (initialMessage && isInitRef.current) {
       isInitRef.current = false;
       sendMessage({ text: initialMessage });
+      scrollLastPromptToTop();
     }
   }, []);
 
@@ -126,6 +128,8 @@ function PromptInputForm({ sendMessage, status, stop }: PromptInputFormProps) {
     (e.target as HTMLFormElement).reset();
     // Reset the height of the textarea
     if (chatInputRef.current) chatInputRef.current.style.height = "auto";
+    // Scroll the new prompt to top of viewport
+    scrollLastPromptToTop();
   }
 
   return (

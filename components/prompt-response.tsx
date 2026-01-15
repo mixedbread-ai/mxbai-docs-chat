@@ -18,7 +18,13 @@ export function PromptResponse({
   const [prompt, response] = promptResponse;
 
   return (
-    <div className={cn(isLastPromptResponse ? "min-h-[50svh]" : "min-h-0")}>
+    <div
+      {...(isLastPromptResponse ? { "data-last-prompt": true } : {})}
+      className={cn(
+        isLastPromptResponse &&
+          "min-h-[calc(100svh-var(--spacing)*14-var(--spacing)*36)]",
+      )}
+    >
       <ConversationMessage
         message={prompt}
         isLastMessage={isLastMessage}

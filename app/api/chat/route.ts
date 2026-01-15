@@ -3,7 +3,6 @@ import {
   smoothStream,
   stepCountIs,
   streamText,
-  type ToolSet,
   type UIMessage,
 } from "ai";
 import { google } from "@/lib/google";
@@ -172,7 +171,7 @@ export async function POST(req: Request) {
       chunking: "word",
       delayInMs: 15,
     }),
-    tools: { searchStore: searchStoreTool } as ToolSet,
+    tools: { searchStore: searchStoreTool },
     stopWhen: stepCountIs(3), // Allow up to 3 steps: tool call -> tool result -> text generation
   });
 
