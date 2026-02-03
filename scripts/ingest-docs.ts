@@ -19,18 +19,13 @@ const mxbai = new Mixedbread({
   apiKey: process.env.MXBAI_API_KEY,
 });
 
-function constructSourceUrl(path: string) {
-  let urlPath = path;
-
-  // Remove numeric prefixes like '01-', '03-' from each segment
-  urlPath = urlPath
+function constructSourceUrl(path: string): string {
+  // e.g., "docs/01-getting-started/01-installation.mdx" -> "https://nextjs.org/docs/getting-started/installation"
+  const urlPath = path
     .split("/")
-    .map((segment) => {
-      return segment.replace(/^\d+-/, "");
-    })
-    .join("/");
-
-  urlPath = urlPath.replace(/\.(md|mdx)$/, "");
+    .map((segment) => segment.replace(/^\d+-/, "")) // // Remove numeric prefixes like '01-', '03-'
+    .join("/")
+    .replace(/\.(md|mdx)$/, ""); // Remove extension
 
   return `https://nextjs.org/${urlPath}`;
 }

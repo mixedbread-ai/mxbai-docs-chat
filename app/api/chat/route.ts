@@ -152,7 +152,7 @@ IMPORTANT: After using the searchStore tool, you MUST provide a text response ba
 export async function POST(req: Request) {
   const body = await req.json();
   const { messages }: { messages: UIMessage[] } = body;
-  const modelMessages = convertToModelMessages(messages);
+  const modelMessages = await convertToModelMessages(messages);
 
   const result = streamText({
     model: google(model),
